@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIZAM: free ERP for UAE small businesses, ready for e-invoicing</title>
+<meta name="description" content="Free ERP for UAE small businesses. Quotes, invoices, VAT, payroll and a phone app for field staff. Invoices come out as PINT-AE files, ready for your accredited service provider.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Product name lives in one place: the NAME constant in the script at the end. */
+  :root {
+    --ink: #101c18;
+    --muted: #46534e;
+    --line: #dfe5e1;
+    --bg: #f4f6f9;
+    --paper: #ffffff;
+    --green: #0b6650;
+    --green-dark: #0b2e25;
+    --green-soft: #e4f0ec;
+    --sand: #f2e7cf;
+    --sand-ink: #6b4a12;
+    --r: 14px;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Public Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body); }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--green); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #f5b400; outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(40px, 6.2vw, 72px); font-weight: 800; }
+  h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; }
+  h3 { font-size: 22px; font-weight: 600; }
+  p { margin: 0; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 34em; }
+
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 17px; }
+  .btn-main { background: var(--green); color: #fff; }
+  .btn-main:hover { background: #084c3c; }
+  .btn-line { border: 2px solid var(--green); color: var(--green); background: transparent; padding: 12px 20px; }
+  .btn-line:hover { background: var(--green-soft); }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; padding-block: 20px; gap: 16px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--ink); text-decoration: none; }
+  .brand small { font: 500 13px var(--body); color: var(--muted); margin-left: 6px; }
+  .top nav { display: flex; gap: 22px; }
+  .top nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .top nav a:hover { color: var(--green); }
+  @media (max-width: 720px) { .top nav { display: none; } }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding-block: 36px 72px; }
+  .ready { display: inline-flex; align-items: center; gap: 10px; background: var(--green-soft); color: var(--green-dark); border-radius: 999px; padding: 8px 16px 8px 10px; font-weight: 600; font-size: 15px; margin-bottom: 22px; }
+  .ready svg { flex: none; }
+  .hero h1 { margin-bottom: 22px; }
+  .hero .lead { margin-bottom: 30px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .phones { position: relative; height: 560px; }
+  .phone { position: absolute; width: 230px; border: 10px solid #15211d; border-radius: 34px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgba(11, 46, 37, 0.55); }
+  .phone img { width: 100%; }
+  .phone.a { left: 0; top: 0; }
+  .phone.b { right: 0; top: 60px; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .phones { height: 400px; max-width: 400px; width: 100%; margin: 0 auto; }
+    .phone { width: 46%; border-width: 8px; border-radius: 26px; }
+    .phone.b { top: 50px; }
+  }
+
+  /* Deadline band: the one bold element */
+  .deadline { background: var(--green-dark); color: #fff; }
+  .deadline .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; padding-top: 56px; padding-bottom: 56px; align-items: center; }
+  .deadline h2 { color: #fff; }
+  .deadline p { color: #cfe0d9; margin-top: 14px; }
+  .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .date { background: #123d31; border-radius: var(--r); padding: 22px; }
+  .date b { display: block; white-space: nowrap; font-family: var(--display); font-size: clamp(26px, 2.8vw, 36px); line-height: 1.05; color: #fff; }
+  .date span { display: block; color: #cfe0d9; margin-top: 8px; font-size: 16px; }
+  .deadline .fine { font-size: 14px; color: #9fbab0; margin-top: 16px; grid-column: 1 / -1; }
+  @media (max-width: 820px) { .deadline .wrap { grid-template-columns: 1fr; } }
+  @media (max-width: 460px) { .dates { grid-template-columns: 1fr; } }
+
+  section.block { padding-block: 80px; }
+  .head { max-width: 40em; margin-bottom: 40px; }
+  .head p { margin-top: 14px; color: var(--muted); font-size: 18px; }
+
+  /* Flow */
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: step; }
+  .step { position: relative; background: var(--paper); border: 1px solid var(--line); padding: 28px 26px 30px; }
+  .step:first-child { border-radius: var(--r) 0 0 var(--r); }
+  .step:last-child { border-radius: 0 var(--r) var(--r) 0; background: var(--green-soft); border-color: #c9dfd6; }
+  .step + .step { border-left: none; }
+  .step .n { font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 1; color: var(--green); }
+  .step h3 { margin: 14px 0 10px; }
+  .step p { color: var(--muted); }
+  .step .who { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--green-dark); background: var(--bg); border-radius: 6px; padding: 4px 10px; }
+  .step:last-child .who { background: #fff; }
+  .not-asp { margin-top: 22px; display: flex; gap: 12px; align-items: flex-start; background: var(--sand); color: var(--sand-ink); border-radius: var(--r); padding: 16px 20px; max-width: 46em; }
+  .not-asp svg { flex: none; margin-top: 3px; }
+  @media (max-width: 820px) {
+    .flow { grid-template-columns: 1fr; }
+    .step:first-child { border-radius: var(--r) var(--r) 0 0; }
+    .step:last-child { border-radius: 0 0 var(--r) var(--r); }
+    .step + .step { border-left: 1px solid var(--line); border-top: none; }
+    .step:last-child { border-left-color: #c9dfd6; }
+  }
+
+  /* Checklist */
+  .checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; margin-top: 8px; }
+  .checks li { list-style: none; display: flex; gap: 12px; align-items: flex-start; font-size: 18px; }
+  .checks ul { margin: 0; padding: 0; display: contents; }
+  .checks svg { flex: none; margin-top: 4px; }
+  @media (max-width: 720px) { .checks { grid-template-columns: 1fr; } }
+
+  /* Features */
+  .features { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .feat h3 { margin-bottom: 10px; }
+  .feat p { color: var(--muted); }
+  @media (max-width: 820px) { .feat { grid-template-columns: 1fr; } }
+  .shot { margin-top: 56px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px -40px rgba(11, 46, 37, 0.6); }
+  .shot .bar { height: 34px; background: #e9edea; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+  .shot .bar i { width: 11px; height: 11px; border-radius: 50%; background: #c7cfcb; }
+  .cap { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+  /* ASP partners */
+  .asp { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; }
+  .card h3 { margin-bottom: 16px; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin-bottom: 10px; }
+  .card li:last-child { margin-bottom: 0; }
+  .asp-cta { margin-top: 24px; }
+  @media (max-width: 820px) { .asp { grid-template-columns: 1fr; } }
+
+  /* Contact */
+  .contact { background: var(--green); color: #fff; border-radius: 20px; padding: 48px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+  .contact h2 { color: #fff; }
+  .contact p { color: #dceee7; margin-top: 12px; }
+  .contact .ctas { justify-content: flex-start; }
+  .contact .btn-main { background: #fff; color: var(--green-dark); }
+  .contact .btn-main:hover { background: var(--green-soft); }
+  .contact .btn-line { border-color: #fff; color: #fff; }
+  .contact .btn-line:hover { background: rgba(255, 255, 255, 0.12); }
+  @media (max-width: 820px) { .contact { grid-template-columns: 1fr; padding: 32px 24px; } }
+
+  footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; }
+  footer p + p { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#"><span data-name>NIZAM</span><small>working name</small></a>
+  <nav aria-label="Main">
+    <a href="#einvoicing">E-invoicing</a>
+    <a href="#features">Features</a>
+    <a href="#partners">For ASPs</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="ready">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0b6650"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Ready for UAE e-invoicing (PINT-AE)
+      </p>
+      <h1>Free ERP for UAE small businesses, ready for e&#8209;invoicing.</h1>
+      <p class="lead">Quotes, invoices, VAT, payroll and a phone app for your field staff. Your accountant approves every invoice, and it comes out as a PINT-AE file for your accredited service provider.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="https://nizam-2hoa.onrender.com">Try the live demo</a>
+        <a class="btn btn-line" href="#einvoicing">How e-invoicing works</a>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="phone a"><img src="img/phone-home.jpg" width="390" height="844" alt="Staff home screen with two buttons: Log my hours and Send a receipt"></div>
+      <div class="phone b"><img src="img/phone-receipt.jpg" width="390" height="844" alt="Receipt screen with the amount 85.00 filled in from a photo"></div>
+    </div>
+  </section>
+
+  <section class="deadline" aria-labelledby="deadline-h">
+    <div class="wrap">
+      <div>
+        <h2 id="deadline-h">E-invoicing is coming for every UAE business.</h2>
+        <p>Businesses with annual revenue under AED 50 million have two dates to meet. Set up your invoices now and choose your provider without a rush.</p>
+      </div>
+      <div class="dates">
+        <div class="date"><b>31 Mar 2027</b><span>Appoint an accredited service provider (ASP)</span></div>
+        <div class="date"><b>1 Jul 2027</b><span>E-invoicing becomes mandatory</span></div>
+      </div>
+      <p class="fine">Source: UAE Ministry of Finance, Ministerial Decision No. 244 of 2025. Businesses with revenue of AED 50 million or more and government entities have different dates.</p>
+    </div>
+  </section>
+
+  <section class="wrap block" id="einvoicing" aria-labelledby="flow-h">
+    <div class="head">
+      <h2 id="flow-h">From quote to e&#8209;invoice in three steps.</h2>
+      <p>Every invoice is checked twice: by the rules, then by a person.</p>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Prepare</h3>
+        <p>Turn an accepted quote or logged hours into an invoice. Totals and VAT are calculated for you, and the invoice is checked against the official PINT-AE rules.</p>
+        <span class="who">Your team</span>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Approve</h3>
+        <p>A second person reviews and approves it. After approval the invoice is locked; corrections are made with a credit note.</p>
+        <span class="who">Your accountant</span>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Send</h3>
+        <p>The approved invoice goes to your accredited service provider as a PINT-AE file, and the provider reports it to the FTA.</p>
+        <span class="who">Your ASP</span>
+      </div>
+    </div>
+    <p class="not-asp">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span><span data-name>NIZAM</span> is not an accredited service provider and never submits to the FTA. You keep the provider of your choice.</span>
+    </p>
+
+    <div style="margin-top:56px">
+      <h3 style="margin-bottom:20px">What is already in place</h3>
+      <div class="checks">
+        <ul>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0b6650" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PINT-AE XML that passes the official validation rules</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0b6650" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Two-person approval, with a one-accountant mode</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0b6650" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Locked invoices and credit notes for corrections</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0b6650" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Full history of every change, nothing deleted</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0b6650" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Customer TRN and tax details on every invoice</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0b6650" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Delivery to your provider by file or connection</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="features block" id="features" aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="feat-h">Made for teams that work on site.</h2>
+      </div>
+      <div class="feat">
+        <div>
+          <h3>Staff work from their phones</h3>
+          <p>Workers log hours and send receipt photos. The amount is read from the photo. They don't see prices or totals unless you allow it.</p>
+        </div>
+        <div>
+          <h3>The office sees it all</h3>
+          <p>Quotes, invoices, payments, VAT and payroll in one place, with a list of what needs your attention today.</p>
+        </div>
+        <div>
+          <h3>Free for any team size</h3>
+          <p>No fee per user. Works in English, Arabic, Korean and Hinglish.</p>
+        </div>
+      </div>
+      <figure class="shot" style="margin-left:0;margin-right:0">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="img/desktop-home.jpg" width="1440" height="900" alt="Owner home screen with a getting-started checklist and the menu for sales, finance and company">
+      </figure>
+      <p class="cap">The owner's home screen on a computer, with sample data.</p>
+    </div>
+  </section>
+
+  <section class="wrap block" id="partners" aria-labelledby="asp-h">
+    <div class="head">
+      <h2 id="asp-h">For accredited service providers</h2>
+      <p>Every business on <span data-name>NIZAM</span> needs an ASP. We want to build providers into the product, so customers can connect in one step.</p>
+    </div>
+    <div class="asp">
+      <div class="card">
+        <h3>What you get</h3>
+        <ul>
+          <li>Small and medium businesses that already produce valid PINT-AE invoices</li>
+          <li>Invoices that have been reviewed and approved before they reach you</li>
+          <li>A dedicated connector built and tested against your sandbox</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What we need from you</h3>
+        <ul>
+          <li>A sandbox account and your API documentation</li>
+          <li>A technical contact for questions</li>
+          <li>Then a conversation about referral or revenue share</li>
+        </ul>
+      </div>
+    </div>
+    <div class="asp-cta"><a class="btn btn-main" href="mailto:donghyun.lee1127@gmail.com?subject=ASP%20partnership">Talk to us about a connector</a></div>
+  </section>
+
+  <section class="wrap" id="contact" aria-labelledby="contact-h">
+    <div class="contact">
+      <div>
+        <h2 id="contact-h">Get ready before the deadline.</h2>
+        <p>We are working with our first companies now. Message us for a walkthrough.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-main" href="https://wa.me/971509205483">WhatsApp +971 50 920 5483</a>
+        <a class="btn btn-line" href="mailto:donghyun.lee1127@gmail.com">Email us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><span data-name>NIZAM</span> is a working name and may change. It is not an accredited service provider and does not submit invoices to the FTA. Have your accountant review invoices before you issue them.</p>
+  <p>&copy; 2026 DongHyun Lee, Dubai, UAE.</p>
+</footer>
+
+<script>
+  // Change the product name here only.
+  const NAME = "NIZAM";
+  document.querySelectorAll("[data-name]").forEach(el => { el.textContent = NAME; });
+  document.title = document.title.replace("NIZAM", NAME);
+</script>
+</body>
+</html>
